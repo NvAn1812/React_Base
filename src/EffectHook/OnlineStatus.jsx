@@ -13,6 +13,14 @@ export default function OnlineStatus() {
     useEffect(() => {
         window.addEventListener("online", updateOnlineStatus)
         window.addEventListener("offline", updateOnlineStatus)
+
+        //Hàm clean up of useEffect
+        return() => {
+            //Xử lý logic dọn dẹp các tài nguyên đc tạo trong effect
+            window.removeEventListener("online", updateOnlineStatus)
+            window.removeEventListener("offline", updateOnlineStatus)
+
+        }
     }, [])
 
     return(
